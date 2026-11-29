@@ -19,6 +19,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Private site
+    |--------------------------------------------------------------------------
+    |
+    | While SITE_PRIVATE is true, only the admin sees the site. Everyone else
+    | gets the sign-in page and nothing more (no sign-ups), and anyone else
+    | who signs in is signed out again. Set it to false to open the site.
+    |
+    */
+
+    'private' => (bool) env('SITE_PRIVATE', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Contact details
     |--------------------------------------------------------------------------
     |
