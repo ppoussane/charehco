@@ -5,16 +5,16 @@
                 <div class="max-w-2xl" data-fade>
                     <h1 class="display-1 flex flex-col">
                         <span>{{ __('Projects') }}</span>
-                        <em class="text-bronze">{{ __('Architecture with intent') }}</em>
+                        <em class="text-navy">{{ __('Architecture with intent') }}</em>
                     </h1>
-                    <p class="mt-6 max-w-xl text-ink/80">{{ __('Houses, places and ideas shared by the Chareharch community — from competition-winning concepts to built work.') }}</p>
+                    <p class="mt-6 max-w-xl text-navy/85">{{ __('Houses, places and ideas shared by the Chareharch community — from competition-winning concepts to built work.') }}</p>
                 </div>
 
                 <div class="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:mt-20 xl:gap-x-8" data-reveal-parent>
                     @forelse ($projects as $i => $project)
                         <x-site.project-card :project="$project" class="{{ $i % 2 === 1 ? 'md:mt-28' : '' }}" />
                     @empty
-                        <p class="text-ink/60">{{ __('No projects have been published yet.') }}</p>
+                        <p class="text-muted">{{ __('No projects have been published yet.') }}</p>
                     @endforelse
                 </div>
 

@@ -8,15 +8,15 @@
         </span>
     </a>
     <div class="lg:col-span-5" data-fade>
-        <span class="pill h-8 text-[14px] text-bronze">{{ $competition->status()->label() }}</span>
-        <h3 class="display-2 mt-4"><a href="{{ route('competitions.show', $competition) }}" class="hover:text-bronze">{{ $competition->t('title') }}</a></h3>
+        <span class="pill h-8 text-[14px] text-navy">{{ $competition->status()->label() }}</span>
+        <h3 class="display-2 mt-4"><a href="{{ route('competitions.show', $competition) }}" class="hover:text-muted">{{ $competition->t('title') }}</a></h3>
         @if ($competition->t('summary'))
-            <p class="mt-3 text-ink/80">{{ $competition->t('summary') }}</p>
+            <p class="mt-3 text-navy/85">{{ $competition->t('summary') }}</p>
         @endif
         <dl class="mt-5 grid grid-cols-2 gap-4 text-[15px] leading-6">
-            <div><dt class="text-ink/55">{{ __('Deadline') }}</dt><dd>{{ $competition->deadline_at->localDate() }}</dd></div>
+            <div><dt class="text-muted">{{ __('Deadline') }}</dt><dd>{{ $competition->deadline_at->localDate() }}</dd></div>
             @if ($competition->t('prize'))
-                <div><dt class="text-ink/55">{{ __('Prize') }}</dt><dd>{{ $competition->t('prize') }}</dd></div>
+                <div><dt class="text-muted">{{ __('Prize') }}</dt><dd>{{ $competition->t('prize') }}</dd></div>
             @endif
         </dl>
         <a href="{{ route('competitions.show', $competition) }}" class="btn btn-dark mt-7">{{ __('Discover the competition') }}<x-site.arrow /></a>

@@ -18,9 +18,14 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                // The CHAREHARCH wordmark only.
                 bunny('Taviraj', {
-                    weights: [300, 400, 500],
-                    styles: ['normal', 'italic'],
+                    weights: [300, 400],
+                }),
+                // Headings, in English and Farsi.
+                bunny('Markazi Text', {
+                    weights: [400, 500, 600, 700],
+                    subsets: ['arabic', 'latin'],
                 }),
                 bunny('Hanken Grotesk', {
                     weights: [300, 400, 500, 600],

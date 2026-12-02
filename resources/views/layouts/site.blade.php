@@ -35,7 +35,7 @@
         <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">{{ __('Skip to content') }}</a>
 
         @if ($preview)
-            <div class="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-ink/90 px-5 py-2 text-sm leading-none font-normal text-white shadow-lg">
+            <div class="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-navy/90 px-5 py-2 text-sm leading-none font-normal text-white shadow-lg">
                 {{ __('Preview — not published yet') }}
             </div>
         @endif

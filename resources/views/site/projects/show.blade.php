@@ -1,12 +1,12 @@
 <x-layouts::site :title="$project->t('title')" :description="$project->t('summary')" :overlay-header="true">
     {{-- Hero image with parallax --}}
-    <section class="relative h-[85svh] min-h-[520px] overflow-hidden bg-ink" data-parallax-parent>
+    <section class="relative h-[85svh] min-h-[520px] overflow-hidden bg-navy" data-parallax-parent>
         <div class="absolute inset-0" data-parallax-item>
             @if ($project->coverUrl())
                 <img src="{{ $project->coverUrl() }}" alt="{{ $project->t('title') }}" class="size-full object-cover" fetchpriority="high">
             @endif
         </div>
-        <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/70 via-black/20 to-black/30"></div>
+        <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-navy-dark/70 via-navy-dark/20 to-navy-dark/30"></div>
         <div class="absolute inset-x-0 bottom-0 z-10 pb-12 text-white lg:pb-20">
             <div class="container-site">
                 <div class="lg:mx-[8.333%]">
@@ -25,23 +25,23 @@
                 <aside class="lg:col-span-3" data-fade>
                     <dl class="space-y-5 text-[15px] leading-6">
                         @if ($project->t('location'))
-                            <div><dt class="text-ink/55">{{ __('Location') }}</dt><dd>{{ $project->t('location') }}</dd></div>
+                            <div><dt class="text-muted">{{ __('Location') }}</dt><dd>{{ $project->t('location') }}</dd></div>
                         @endif
                         @if ($project->year)
-                            <div><dt class="text-ink/55">{{ __('Year') }}</dt><dd>{{ $project->year }}</dd></div>
+                            <div><dt class="text-muted">{{ __('Year') }}</dt><dd>{{ $project->year }}</dd></div>
                         @endif
                         @if ($project->t('category'))
-                            <div><dt class="text-ink/55">{{ __('Type') }}</dt><dd>{{ $project->t('category') }}</dd></div>
+                            <div><dt class="text-muted">{{ __('Type') }}</dt><dd>{{ $project->t('category') }}</dd></div>
                         @endif
                         @if ($project->author)
-                            <div><dt class="text-ink/55">{{ __('Shared by') }}</dt><dd>{{ $project->author->name }}</dd></div>
+                            <div><dt class="text-muted">{{ __('Shared by') }}</dt><dd>{{ $project->author->name }}</dd></div>
                         @endif
                     </dl>
                 </aside>
 
                 <div class="lg:col-span-8 lg:col-start-5">
                     @if ($project->t('summary'))
-                        <p class="display-3 text-bronze italic" data-fade="current">{{ $project->t('summary') }}</p>
+                        <p class="display-3" data-fade="current">{{ $project->t('summary') }}</p>
                     @endif
                     <div class="prose-site mt-8" data-fade="current">{!! $project->bodyHtml() !!}</div>
                 </div>
@@ -61,7 +61,7 @@
                                 default => 'lg:col-span-12 aspect-[16/7]',
                             };
                         @endphp
-                        <figure class="relative overflow-hidden rounded bg-white {{ $span }}" data-reveal-item>
+                        <figure class="relative overflow-hidden rounded bg-mist {{ $span }}" data-reveal-item>
                             <img src="{{ $image->url() }}" alt="{{ $image->caption ?? $project->t('title') }}" class="absolute inset-0 size-full object-cover transition-transform duration-700 hover:scale-[1.03]" loading="lazy">
                         </figure>
                     @endforeach
@@ -71,11 +71,11 @@
     @endif
 
     @if ($more->isNotEmpty())
-        <section class="bg-white py-16 lg:py-28">
+        <section class="bg-mist py-16 lg:py-28">
             <div class="container-site">
                 <div class="lg:mx-[8.333%]">
                     <div class="flex flex-wrap items-end justify-between gap-6" data-fade>
-                        <h2 class="display-2 flex flex-col"><span>{{ __('More projects') }}</span><em class="text-bronze">{{ __('Keep exploring') }}</em></h2>
+                        <h2 class="display-2 flex flex-col"><span>{{ __('More projects') }}</span><em class="text-navy">{{ __('Keep exploring') }}</em></h2>
                         <a href="{{ route('projects.index') }}" class="btn btn-dark">{{ __('View all projects') }}<x-site.arrow /></a>
                     </div>
                     <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-6" data-reveal-parent>

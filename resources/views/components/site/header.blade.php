@@ -42,7 +42,7 @@
 
             <x-site.locale-switch class="hidden text-[15px] xl:flex" />
 
-            <a href="{{ route('competitions.index') }}" class="btn hidden font-medium hover:text-gold xl:inline-flex">
+            <a href="{{ route('competitions.index') }}" class="btn hidden font-medium hover:opacity-70 xl:inline-flex">
                 {{ __('Enter a competition') }}
                 <x-site.arrow />
             </a>
@@ -58,7 +58,7 @@
 
 {{-- Mobile menu --}}
 <div id="site-menu" data-menu-panel inert
-    class="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-sand pt-28 pb-10 opacity-0 transition-opacity duration-300 [&.is-open]:opacity-100 [&:not(.is-open)]:pointer-events-none xl:hidden">
+    class="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-white pt-28 pb-10 opacity-0 transition-opacity duration-300 [&.is-open]:opacity-100 [&:not(.is-open)]:pointer-events-none xl:hidden">
     <nav class="container-site flex flex-col gap-1 font-serif text-3xl" aria-label="{{ __('Mobile') }}">
         <a href="{{ route('home') }}" class="py-2">{{ __('Home') }}</a>
         @foreach ($left as $item)
@@ -66,7 +66,7 @@
         @endforeach
         <a href="{{ route('contact') }}" class="py-2">{{ __('Contact') }}</a>
     </nav>
-    <nav class="container-site mt-8 flex flex-col gap-3 border-t border-ink/10 pt-8 text-[17px]" aria-label="{{ __('Account') }}">
+    <nav class="container-site mt-8 flex flex-col gap-3 border-t border-navy/10 pt-8 text-[17px]" aria-label="{{ __('Account') }}">
         @auth
             <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
         @else

@@ -10,13 +10,15 @@
 
 @theme {
     --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Taviraj', ui-serif, Georgia, serif;
+    /* Headings. Markazi Text draws its Latin and Persian letters as one family. */
+    --font-serif: 'Markazi Text', ui-serif, Georgia, serif;
 
-    --color-sand: #edeae6;
-    --color-sand-dark: #e2ddd6;
-    --color-ink: #2b2d32;
-    --color-gold: #ac7f41;
-    --color-bronze: #75552e;
+    /* Navy and light grey on white, the same palette as the Instagram posts. */
+    --color-navy: #263d78; /* text, headings, lines and dark sections (10.4:1 on white) */
+    --color-muted: #646a7a; /* small secondary text (5.4:1 on white, 4.7:1 on mist) */
+    --color-mist: #eef0f3; /* light grey panels and the ground under images */
+    --color-silver: #c5cad6; /* accent text on navy (6.3:1) */
+    --color-navy-dark: #142040; /* overlays that darken photos under white text */
 
     --ease-site: cubic-bezier(0.66, 0, 0.34, 1);
 }
@@ -27,11 +29,11 @@
     }
 
     body {
-        @apply bg-sand font-sans text-[17px] font-light leading-[2.1] text-ink;
+        @apply bg-white font-sans text-[17px] font-light leading-[2.1] text-navy;
     }
 
     ::selection {
-        background: var(--color-gold);
+        background: var(--color-navy);
         color: white;
     }
 }
@@ -41,16 +43,23 @@
         @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12;
     }
 
+    /* Markazi Text is small on its body, so headings are set larger than body text would suggest. */
     .display-1 {
-        @apply font-serif text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.18] font-normal;
+        @apply font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.12] font-normal;
     }
 
     .display-2 {
-        @apply font-serif text-[clamp(1.85rem,3vw,2.6rem)] leading-[1.22] font-normal;
+        @apply font-serif text-[clamp(2.15rem,3.5vw,3rem)] leading-[1.16] font-normal;
     }
 
     .display-3 {
-        @apply font-serif text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.25] font-normal;
+        @apply font-serif text-[clamp(1.75rem,2.6vw,2.3rem)] leading-[1.2] font-normal;
+    }
+
+    /* The second line of a heading. Markazi Text has no italics, so it stands out by weight. */
+    :is(.display-1, .display-2, .display-3) em {
+        font-style: normal;
+        font-weight: 600;
     }
 
     /* Text link button with a sliding arrow, as on the reference site. */
@@ -59,11 +68,11 @@
     }
 
     .btn-dark {
-        @apply text-ink hover:text-gold;
+        @apply text-navy hover:text-muted;
     }
 
     .btn-white {
-        @apply text-white hover:text-gold;
+        @apply text-white hover:text-silver;
     }
 
     .btn__icon {
@@ -94,25 +103,26 @@
 
     /* Header */
     .site-header {
-        @apply fixed inset-x-0 top-0 z-50 flex h-24 items-center text-ink transition-[height,background-color,box-shadow,color] duration-500 ease-site lg:h-36;
+        @apply fixed inset-x-0 top-0 z-50 flex h-24 items-center text-navy transition-[height,background-color,box-shadow,color] duration-500 ease-site lg:h-36;
     }
 
     .site-header.is-scrolled,
     .site-header.is-solid {
-        @apply h-20 bg-sand lg:h-[90px];
+        @apply h-20 bg-white lg:h-[90px];
     }
 
     .site-header.is-scrolled {
-        box-shadow: 0 0 15px rgb(0 0 0 / 0.16);
+        box-shadow: 0 0 15px rgb(38 61 120 / 0.14);
     }
 
     .site-header .nav-link {
         @apply relative text-[17px] font-light transition-colors duration-300;
     }
 
+    /* The underline takes the text colour: navy on white, white over a picture. */
     .site-header .nav-link::before {
         content: '';
-        @apply invisible absolute -bottom-2 left-0 h-0.5 w-full -translate-x-2.5 bg-gold opacity-0 transition-all duration-300;
+        @apply invisible absolute -bottom-2 left-0 h-0.5 w-full -translate-x-2.5 bg-current opacity-0 transition-all duration-300;
     }
 
     .site-header .nav-link:hover::before,
@@ -135,11 +145,11 @@
 
     .slider-dots button::before {
         content: '';
-        @apply absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-[1px] bg-bronze/25 transition-colors duration-300;
+        @apply absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-[1px] bg-navy/25 transition-colors duration-300;
     }
 
     .slider-dots button.is-active::before {
-        @apply bg-bronze;
+        @apply bg-navy;
     }
 
     .slider-dots--white button::before {
@@ -185,7 +195,7 @@
 
     .project-card::before {
         content: '';
-        background-image: radial-gradient(circle, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0));
+        background-image: radial-gradient(circle, rgb(20 32 64 / 0.55), rgb(20 32 64 / 0));
         @apply absolute -top-1/2 -left-1/2 z-10 h-[200%] w-[200%] opacity-0 transition-opacity duration-500;
     }
 
@@ -220,11 +230,11 @@
 
     /* Contact form: quiet underlined fields */
     .field-label {
-        @apply block text-[14px] font-normal text-ink/65;
+        @apply block text-[14px] font-normal text-muted;
     }
 
     .field-input {
-        @apply mt-2 block w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-2 text-[17px] leading-7 text-ink transition-colors duration-300 outline-none focus:border-gold;
+        @apply mt-2 block w-full rounded-none border-0 border-b border-navy/25 bg-transparent px-0 py-2 text-[17px] leading-7 text-navy transition-colors duration-300 outline-none focus:border-navy;
     }
 
     .field-input[aria-invalid='true'] {
@@ -233,7 +243,7 @@
 
     .field-select {
         appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232b2d32' stroke-width='1.3'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23263d78' stroke-width='1.3'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
         background-position: right 0 center;
         background-repeat: no-repeat;
         background-size: 1.1rem;
@@ -248,15 +258,16 @@
         @apply mt-2 text-[14px] leading-6 text-red-700;
     }
 
-    /* Interactive 3D villa at the top of the home page (resources/js/villa) */
+    /* Interactive 3D villa at the top of the home page (resources/js/villa).
+       A soft light grey ground keeps the white walls from melting into the page. */
     .villa-stage {
         @apply relative aspect-[16/11] w-full cursor-grab touch-pan-y outline-none select-none;
-        background: radial-gradient(ellipse 58% 50% at 50% 56%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 72%);
+        background: radial-gradient(ellipse 58% 50% at 50% 56%, rgb(238 240 243 / 1), rgb(238 240 243 / 0) 72%);
         -webkit-tap-highlight-color: transparent;
     }
 
     .villa-stage:focus-visible {
-        outline: 1px solid var(--color-gold);
+        outline: 1px solid var(--color-navy);
         outline-offset: 6px;
     }
 
@@ -287,7 +298,7 @@
     }
 
     .villa-hint {
-        @apply mt-5 flex items-center justify-between gap-6 text-[15px] leading-6 text-ink/60;
+        @apply mt-5 flex items-center justify-between gap-6 text-[15px] leading-6 text-muted;
     }
 
     /* The hint and turn indicator only make sense once the villa can turn. */
@@ -330,15 +341,15 @@
     }
 
     .prose-site h2 {
-        @apply mt-12 font-serif text-[1.75rem] leading-tight text-bronze italic;
+        @apply mt-12 font-serif text-[2.1rem] leading-tight font-semibold;
     }
 
     .prose-site h3 {
-        @apply mt-10 font-serif text-xl leading-tight;
+        @apply mt-10 font-serif text-[1.6rem] leading-tight font-semibold;
     }
 
     .prose-site a {
-        @apply text-bronze underline underline-offset-4 hover:text-gold;
+        @apply text-navy underline underline-offset-4 hover:text-muted;
     }
 
     .prose-site ul {
@@ -355,12 +366,13 @@
 }
 
 /*
- * Farsi (RTL). Taviraj and Hanken Grotesk have no Persian glyphs, so FA pages
- * use Vazirmatn. Persian script has no italics and must not be letter-spaced.
+ * Farsi (RTL). Hanken Grotesk has no Persian glyphs, so FA body text uses
+ * Vazirmatn; headings stay in Markazi Text, which has them. Persian script has
+ * no italics and must not be letter-spaced.
  */
 html[lang='fa'] {
     --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Markazi Text', 'Vazirmatn', ui-serif, serif;
 }
 
 html[lang='fa'] :is(em, i, .italic) {
@@ -368,12 +380,7 @@ html[lang='fa'] :is(em, i, .italic) {
 }
 
 html[lang='fa'] :is(.display-1, .display-2, .display-3) {
-    font-weight: 300;
-    line-height: 1.45;
-}
-
-html[lang='fa'] .prose-site h2 {
-    font-weight: 400;
+    line-height: 1.4;
 }
 
 /* Arrows point the way you read. */

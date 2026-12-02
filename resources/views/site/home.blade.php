@@ -15,9 +15,9 @@
                 <div class="lg:col-span-5 lg:self-end xl:col-span-4">
                     <h1 id="home-title" class="display-1">
                         <span class="block" data-hero-line>{{ __('Where architecture') }}</span>
-                        <em class="block text-bronze" data-hero-line>{{ __('competes for ideas') }}</em>
+                        <em class="block text-navy" data-hero-line>{{ __('competes for ideas') }}</em>
                     </h1>
-                    <p class="mt-6 max-w-md text-ink/80" data-hero-line>{{ __('Open architecture competitions for architects, designers and students. Read the brief, send your design, and an independent jury chooses the winners.') }}</p>
+                    <p class="mt-6 max-w-md text-navy/85" data-hero-line>{{ __('Open architecture competitions for architects, designers and students. Read the brief, send your design, and an independent jury chooses the winners.') }}</p>
                 </div>
 
                 {{-- Four views: hover and scroll (or drag) to turn to the next one. See resources/js/villa. --}}
@@ -40,13 +40,13 @@
 
                 <div class="lg:col-span-5 lg:row-start-2 lg:self-start xl:col-span-4">
                     @if ($competition)
-                        <div class="border-t border-ink/15 pt-6" data-hero-line>
+                        <div class="border-t border-navy/15 pt-6" data-hero-line>
                             <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                                <span class="pill h-8 text-[14px] text-bronze">{{ $competition->status()->label() }}</span>
-                                <span class="text-[15px] text-ink/65">{{ __('Deadline') }}: {{ $competition->deadline_at->localDate() }}</span>
+                                <span class="pill h-8 text-[14px] text-navy">{{ $competition->status()->label() }}</span>
+                                <span class="text-[15px] text-muted">{{ __('Deadline') }}: {{ $competition->deadline_at->localDate() }}</span>
                             </div>
                             <p class="display-3 mt-4">
-                                <a href="{{ route('competitions.show', $competition) }}" class="hover:text-bronze">{{ $competition->t('title') }}</a>
+                                <a href="{{ route('competitions.show', $competition) }}" class="hover:text-muted">{{ $competition->t('title') }}</a>
                             </p>
                             <div class="mt-6 flex flex-wrap gap-x-10 gap-y-3">
                                 <a href="{{ route('competitions.show', $competition) }}" class="btn btn-dark">
@@ -72,17 +72,17 @@
 
     {{-- 2. Competition spotlight --}}
     @if ($competition)
-        <section class="relative h-svh max-h-[820px] min-h-[600px] overflow-hidden bg-ink text-white" data-parallax-parent aria-labelledby="home-competition-title">
+        <section class="relative h-svh max-h-[820px] min-h-[600px] overflow-hidden bg-navy text-white" data-parallax-parent aria-labelledby="home-competition-title">
             <div class="parallax-media" data-parallax-item data-slider="spotlight" data-autoplay="7500">
                 @forelse ($spotlightSlides as $i => $src)
                     <div class="fade-slide @if ($i === 0) is-active @endif" data-slide>
                         <img src="{{ $src }}" alt="" loading="lazy">
                     </div>
                 @empty
-                    <div class="fade-slide is-active bg-bronze" data-slide></div>
+                    <div class="fade-slide is-active bg-navy" data-slide></div>
                 @endforelse
             </div>
-            <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
+            <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-navy-dark/75 via-navy-dark/30 to-navy-dark/10"></div>
 
             <div class="absolute inset-x-0 bottom-0 z-10 pb-10 sm:pb-16 lg:pb-20">
                 <div class="container-site">
@@ -130,13 +130,13 @@
     @endif
 
     {{-- 3. How taking part works --}}
-    <section id="how-it-works" class="bg-white py-16 sm:py-24 lg:py-32" aria-labelledby="home-steps-title">
+    <section id="how-it-works" class="bg-mist py-16 sm:py-24 lg:py-32" aria-labelledby="home-steps-title">
         <div class="container-site">
             <div class="lg:mx-[8.333%]">
                 <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6" data-fade>
                     <h2 id="home-steps-title" class="display-2 flex max-w-2xl flex-col">
                         <span>{{ __('How a competition works') }}</span>
-                        <em class="text-bronze">{{ __('From brief to results') }}</em>
+                        <em class="text-navy">{{ __('From brief to results') }}</em>
                     </h2>
                     <a href="{{ route('competitions.index') }}" class="btn btn-dark">
                         {{ __('See open competitions') }}
@@ -156,7 +156,7 @@
                 <div class="max-w-2xl" data-fade>
                     <h2 id="home-projects-title" class="display-2 flex flex-col">
                         <span>{{ __('Ideas become places.') }}</span>
-                        <em class="text-bronze">{{ __('Selected projects') }}</em>
+                        <em class="text-navy">{{ __('Selected projects') }}</em>
                     </h2>
                 </div>
 
@@ -172,7 +172,7 @@
                     @forelse ($projects as $i => $project)
                         <x-site.project-card :project="$project" class="{{ $i % 2 === 1 ? 'md:mt-28' : '' }}" />
                     @empty
-                        <p class="text-ink/60">{{ __('Projects will appear here once they are published.') }}</p>
+                        <p class="text-muted">{{ __('Projects will appear here once they are published.') }}</p>
                     @endforelse
                 </div>
             </div>
@@ -181,7 +181,7 @@
 
     {{-- 5. Banner: full-width photos behind a last invitation to take part --}}
     @if (count($bannerSlides))
-        <section class="relative h-[70svh] min-h-[480px] overflow-hidden bg-ink text-white" data-parallax-parent aria-labelledby="home-banner-title">
+        <section class="relative h-[70svh] min-h-[480px] overflow-hidden bg-navy text-white" data-parallax-parent aria-labelledby="home-banner-title">
             <div class="parallax-media" data-parallax-item data-slider="banner" data-autoplay="7500">
                 @foreach ($bannerSlides as $i => $src)
                     <div class="fade-slide @if ($i === 0) is-active @endif" data-slide>
@@ -189,13 +189,13 @@
                     </div>
                 @endforeach
             </div>
-            <div class="pointer-events-none absolute -inset-1/4 z-[2] bg-black/55 mix-blend-multiply"></div>
+            <div class="pointer-events-none absolute -inset-1/4 z-[2] bg-navy-dark/65 mix-blend-multiply"></div>
 
             <div class="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2">
                 <div class="container-site text-center" data-fade>
                     <h2 id="home-banner-title" class="display-1">
                         <span class="block">{{ __('Have an idea for a better place?') }}</span>
-                        <em class="block text-gold">{{ __('Put it to the jury.') }}</em>
+                        <em class="block text-silver">{{ __('Put it to the jury.') }}</em>
                     </h2>
                     <div class="mt-8 flex justify-center">
                         <a href="{{ route('competitions.index') }}" class="btn btn-white">

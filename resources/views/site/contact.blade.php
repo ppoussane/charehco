@@ -12,9 +12,9 @@
                     <div data-fade>
                         <h1 class="display-1 flex flex-col">
                             <span>{{ __('Contact') }}</span>
-                            <em class="text-bronze">{{ __('We would love to hear from you') }}</em>
+                            <em class="text-navy">{{ __('We would love to hear from you') }}</em>
                         </h1>
-                        <p class="mt-6 max-w-md text-ink/80">
+                        <p class="mt-6 max-w-md text-navy/85">
                             {{ __('Questions about a competition, ideas for a collaboration or press enquiries — send us a message and we will reply as soon as we can.') }}
                         </p>
                     </div>
@@ -22,23 +22,23 @@
                     @if ($hasDetails)
                         <dl class="mt-10 space-y-5 text-[16px] leading-7" data-fade>
                             @if (filled($contact['email']))
-                                <div><dt class="text-[14px] text-ink/55">{{ __('Email') }}</dt><dd><a href="mailto:{{ $contact['email'] }}" class="hover:text-gold" dir="ltr">{{ $contact['email'] }}</a></dd></div>
+                                <div><dt class="text-[14px] text-muted">{{ __('Email') }}</dt><dd><a href="mailto:{{ $contact['email'] }}" class="hover:text-muted" dir="ltr">{{ $contact['email'] }}</a></dd></div>
                             @endif
                             @if (filled($contact['phone']))
-                                <div><dt class="text-[14px] text-ink/55">{{ __('Phone') }}</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact['phone']) }}" class="hover:text-gold" dir="ltr">{{ $contact['phone'] }}</a></dd></div>
+                                <div><dt class="text-[14px] text-muted">{{ __('Phone') }}</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact['phone']) }}" class="hover:text-muted" dir="ltr">{{ $contact['phone'] }}</a></dd></div>
                             @endif
                             @if (filled($address))
-                                <div><dt class="text-[14px] text-ink/55">{{ __('Address') }}</dt><dd class="whitespace-pre-line">{{ $address }}</dd></div>
+                                <div><dt class="text-[14px] text-muted">{{ __('Address') }}</dt><dd class="whitespace-pre-line">{{ $address }}</dd></div>
                             @endif
                             @if (filled($contact['instagram']))
-                                <div><dt class="text-[14px] text-ink/55">Instagram</dt><dd><a href="https://instagram.com/{{ ltrim($contact['instagram'], '@') }}" class="hover:text-gold" dir="ltr" rel="noopener" target="_blank">{{ '@'.ltrim($contact['instagram'], '@') }}</a></dd></div>
+                                <div><dt class="text-[14px] text-muted">Instagram</dt><dd><a href="https://instagram.com/{{ ltrim($contact['instagram'], '@') }}" class="hover:text-muted" dir="ltr" rel="noopener" target="_blank">{{ '@'.ltrim($contact['instagram'], '@') }}</a></dd></div>
                             @endif
                         </dl>
                     @endif
 
                     @if ($image)
                         <div class="mt-12 hidden lg:block" data-reveal-parent>
-                            <div class="relative aspect-[4/3] overflow-hidden rounded bg-white" data-reveal-item>
+                            <div class="relative aspect-[4/3] overflow-hidden rounded bg-mist" data-reveal-item>
                                 <img src="{{ $image }}" alt="" class="absolute inset-0 size-full object-cover" loading="lazy">
                             </div>
                         </div>
@@ -47,14 +47,14 @@
 
                 {{-- Form --}}
                 <div class="scroll-mt-24 lg:col-span-6 lg:col-start-7 lg:scroll-mt-28" id="contact-form">
-                    <div class="rounded bg-white p-7 sm:p-10 lg:p-12" data-fade="current">
+                    <div class="rounded bg-mist p-7 sm:p-10 lg:p-12" data-fade="current">
                         @if (session('contact_sent'))
                             <div role="status" class="py-8 text-center">
-                                <div class="mx-auto flex size-14 items-center justify-center rounded-full border border-gold text-gold">
+                                <div class="mx-auto flex size-14 items-center justify-center rounded-full border border-navy text-navy">
                                     <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
                                 </div>
                                 <h2 class="display-3 mt-6">{{ __('Thank you!') }}</h2>
-                                <p class="mt-2 text-ink/75">{{ __('Your message has been sent. We will get back to you soon.') }}</p>
+                                <p class="mt-2 text-navy/85">{{ __('Your message has been sent. We will get back to you soon.') }}</p>
                                 <a href="{{ route('contact') }}#contact-form" class="btn btn-dark mt-8">{{ __('Send another message') }}<x-site.arrow /></a>
                             </div>
                         @else
@@ -100,7 +100,7 @@
                                 </div>
 
                                 <div class="flex flex-wrap items-center justify-between gap-6 pt-2">
-                                    <p class="max-w-xs text-[13px] leading-6 text-ink/55">{{ __('We only use your details to answer your message.') }}</p>
+                                    <p class="max-w-xs text-[13px] leading-6 text-muted">{{ __('We only use your details to answer your message.') }}</p>
                                     <button type="submit" class="btn btn-dark cursor-pointer" data-test="contact-submit">{{ __('Send message') }}<x-site.arrow /></button>
                                 </div>
                             </form>
