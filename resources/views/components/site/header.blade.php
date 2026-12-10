@@ -12,6 +12,10 @@
         ['label' => __('Projects'), 'route' => 'projects.index', 'active' => 'projects.*'],
         ['label' => __('About us'), 'route' => 'about', 'active' => 'about'],
     ];
+
+    if (! App\Support\Site::showsProjects()) {
+        $left = array_values(array_filter($left, fn ($item) => $item['route'] !== 'projects.index'));
+    }
 @endphp
 
 <header data-site-header @if ($overlay) data-overlay="{{ $overlay === 'dark' ? 'dark' : 'light' }}" @endif @class(['site-header', 'is-solid' => ! $overlay])>

@@ -4,7 +4,7 @@
 
     Competitions come first: the hero leads to the current competition, the
     spotlight presents it, and the steps explain how to take part. Projects
-    and a closing banner follow.
+    (when shown) and a closing banner follow.
 --}}
 <x-layouts::site overlay-header="dark" :preview="$preview ?? false">
 
@@ -149,7 +149,8 @@
         </div>
     </section>
 
-    {{-- 4. Projects --}}
+    {{-- 4. Projects (hidden while Content → Projects says so) --}}
+    @if ($showProjects)
     <section class="py-16 sm:py-24 lg:py-32" aria-labelledby="home-projects-title">
         <div class="container-site">
             <div class="lg:mx-[8.333%]">
@@ -178,6 +179,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- 5. Banner: full-width photos behind a last invitation to take part --}}
     @if (count($bannerSlides))

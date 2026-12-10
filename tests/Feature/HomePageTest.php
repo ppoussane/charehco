@@ -4,11 +4,13 @@ use App\Models\Competition;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\HomePage;
+use App\Support\Site;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 test('the home page shows two projects and one competition', function () {
+    Site::showProjects(true);
     Project::factory()->count(3)->create(['show_on_home' => true]);
     $competition = Competition::factory()->create(['show_on_home' => true, 'title' => 'Lakeside Living']);
 
@@ -46,6 +48,7 @@ test('every still frame of the villa has been rendered', function () {
 });
 
 test('competitions come before projects on the home page and in the menu', function () {
+    Site::showProjects(true);
     Project::factory()->count(2)->create(['show_on_home' => true]);
     Competition::factory()->create(['show_on_home' => true]);
 

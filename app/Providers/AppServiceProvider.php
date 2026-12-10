@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use App\Support\LocalDate;
+use App\Translation\SiteTextLoader;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -19,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // The admin's changed site texts (Admin → Site texts) win over the language files.
+        $this->app->extend('translation.loader', fn ($loader) => new SiteTextLoader($loader));
     }
 
     /**

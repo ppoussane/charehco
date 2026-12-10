@@ -2,6 +2,7 @@
 
 use App\Models\Project;
 use App\Support\Media;
+use App\Support\Site;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -11,6 +12,25 @@ use Livewire\WithPagination;
 
 new #[Title('Projects')] class extends Component {
     use WithPagination;
+
+    /** Whether visitors see projects at all (admin only). */
+    public bool $showOnSite = false;
+
+    public function mount(): void
+    {
+        $this->showOnSite = Site::showsProjects();
+    }
+
+    public function updatedShowOnSite(bool $value): void
+    {
+        $this->authorize('admin');
+
+        Site::showProjects($value);
+
+        Flux::toast(variant: 'success', text: $value
+            ? __('Projects are now shown on the website.')
+            : __('Projects are now hidden from the website.'));
+    }
 
     #[Computed]
     public function projects()
@@ -49,6 +69,20 @@ new #[Title('Projects')] class extends Component {
             {{ __('New project') }}
         </flux:button>
     </div>
+
+    @can('admin')
+        <flux:card class="flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-2xl">
+                <flux:heading>{{ __('Projects on the website') }}</flux:heading>
+                <flux:text size="sm" class="mt-1">
+                    {{ $showOnSite
+                        ? __('Shown: visitors see the Projects page, its menu links and two projects on the home page.')
+                        : __('Hidden: visitors see no Projects page, menu links or home page section. You can keep adding projects here and show them later.') }}
+                </flux:text>
+            </div>
+            <flux:switch wire:model.live="showOnSite" :label="__('Show on the website')" data-test="show-projects" />
+        </flux:card>
+    @endcan
 
     <flux:table :paginate="$this->projects">
         <flux:table.columns>

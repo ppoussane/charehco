@@ -35,8 +35,10 @@ return [
     | Contact details
     |--------------------------------------------------------------------------
     |
-    | Shown on the Contact page. Leave a value empty to hide that line.
-    | Contact form messages are emailed to the admin and kept in Admin → Messages.
+    | Shown on the Contact page until the admin first saves Admin → Site texts;
+    | from then on the details saved there are used. Leave a value empty to
+    | hide that line. Contact form messages are emailed to the admin and kept
+    | in Admin → Messages.
     |
     */
 

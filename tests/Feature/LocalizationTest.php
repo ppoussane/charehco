@@ -4,6 +4,7 @@ use App\Models\Competition;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\LocalDate;
+use App\Support\Site;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\File;
 
@@ -11,8 +12,8 @@ test('the site is Farsi and right-to-left by default', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('lang="fa" dir="rtl"', false)
-        ->assertSee('پروژه‌های منتخب')
-        ->assertDontSee('Selected projects');
+        ->assertSee('از فراخوان تا اعلام نتایج')
+        ->assertDontSee('From brief to results');
 });
 
 test('choosing EN switches the whole site to English and left-to-right', function () {
@@ -21,8 +22,8 @@ test('choosing EN switches the whole site to English and left-to-right', functio
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('lang="en" dir="ltr"', false)
-        ->assertSee('Selected projects')
-        ->assertDontSee('پروژه‌های منتخب');
+        ->assertSee('From brief to results')
+        ->assertDontSee('از فراخوان تا اعلام نتایج');
 });
 
 test('the language choice is remembered in a cookie', function () {
@@ -51,6 +52,7 @@ test('the signed-in area and login page follow the chosen language', function ()
 });
 
 test('Farsi pages show Farsi content and fall back to English when it is missing', function () {
+    Site::showProjects(true);
     $translated = Project::factory()->create(['title' => 'Lake House', 'title_fa' => 'خانهٔ دریاچه', 'show_on_home' => true]);
     $untranslated = Project::factory()->create(['title' => 'Stone Barn', 'title_fa' => null, 'show_on_home' => true]);
 

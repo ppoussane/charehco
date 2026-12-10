@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Notifications\NewContactMessage;
 use App\Support\HomePage;
 use App\Support\Media;
+use App\Support\SiteTexts;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,7 +25,7 @@ class ContactController extends Controller
 
         return view('site.contact', [
             'image' => Media::url(end($hero) ?: null),
-            'contact' => config('chareharch.contact'),
+            'contact' => SiteTexts::contact(),
         ]);
     }
 

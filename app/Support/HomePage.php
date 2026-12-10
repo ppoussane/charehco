@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Competition;
 use App\Models\Project;
 use App\Models\Setting;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Home page images, kept as a published version (what visitors see) and a
@@ -123,6 +124,36 @@ class HomePage
      */
     public static function viewData(array $content): array
     {
+        $showProjects = Site::showsProjects();
+
+        $competition = Competition::published()->where('show_on_home', true)->latest('deadline_at')->first()
+            ?? Competition::published()->where('deadline_at', '>=', now())->orderBy('deadline_at')->first()
+            ?? Competition::published()->latest('deadline_at')->first();
+
+        $spotlight = $content['spotlight'];
+
+        if ($spotlight === [] && $competition?->cover_image) {
+            $spotlight = [$competition->cover_image];
+        }
+
+        return [
+            'villaFrames' => static::villaFrames(),
+            'spotlightSlides' => array_map(Media::url(...), $spotlight),
+            'bannerSlides' => array_map(Media::url(...), $content['hero']),
+            'showProjects' => $showProjects,
+            'projects' => $showProjects ? static::homeProjects() : new Collection,
+            'competition' => $competition,
+        ];
+    }
+
+    /**
+     * Two published projects: those marked "Show on home page" first, topped
+     * up with the latest ones.
+     *
+     * @return Collection<int, Project>
+     */
+    private static function homeProjects(): Collection
+    {
         $projects = Project::published()
             ->where('show_on_home', true)
             ->latest('published_at')
@@ -139,23 +170,7 @@ class HomePage
             );
         }
 
-        $competition = Competition::published()->where('show_on_home', true)->latest('deadline_at')->first()
-            ?? Competition::published()->where('deadline_at', '>=', now())->orderBy('deadline_at')->first()
-            ?? Competition::published()->latest('deadline_at')->first();
-
-        $spotlight = $content['spotlight'];
-
-        if ($spotlight === [] && $competition?->cover_image) {
-            $spotlight = [$competition->cover_image];
-        }
-
-        return [
-            'villaFrames' => static::villaFrames(),
-            'spotlightSlides' => array_map(Media::url(...), $spotlight),
-            'bannerSlides' => array_map(Media::url(...), $content['hero']),
-            'projects' => $projects,
-            'competition' => $competition,
-        ];
+        return $projects;
     }
 
     /**

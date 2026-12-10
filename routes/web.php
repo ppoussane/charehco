@@ -71,6 +71,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::livewire('home-page', 'pages::admin.home-page')->name('home-page');
         Route::get('home-page/preview', HomePreviewController::class)->name('home-page.preview');
+
+        Route::livewire('site-texts', 'pages::admin.site-texts')->name('site-texts');
     });
 });
 

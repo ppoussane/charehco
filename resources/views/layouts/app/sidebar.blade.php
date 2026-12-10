@@ -52,6 +52,9 @@
                         <flux:sidebar.item icon="photo" :href="route('admin.home-page')" :current="request()->routeIs('admin.home-page')" wire:navigate>
                             {{ __('Home page') }}
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="language" :href="route('admin.site-texts')" :current="request()->routeIs('admin.site-texts')" wire:navigate>
+                            {{ __('Site texts') }}
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endcan
             </flux:sidebar.nav>

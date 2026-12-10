@@ -40,7 +40,9 @@
                     <p>{{ __('Alongside the competitions we share projects from our community — built work and bold concepts — so that good ideas travel further.') }}</p>
                     <div class="flex flex-wrap gap-x-10 gap-y-3 pt-2">
                         <a href="{{ route('competitions.index') }}" class="btn btn-dark">{{ __('See open competitions') }}<x-site.arrow /></a>
-                        <a href="{{ route('projects.index') }}" class="btn btn-dark">{{ __('View all projects') }}<x-site.arrow /></a>
+                        @if (App\Support\Site::showsProjects())
+                            <a href="{{ route('projects.index') }}" class="btn btn-dark">{{ __('View all projects') }}<x-site.arrow /></a>
+                        @endif
                     </div>
                 </div>
             </div>

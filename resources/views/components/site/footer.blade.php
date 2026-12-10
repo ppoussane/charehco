@@ -11,7 +11,9 @@
             <nav class="grid grid-cols-2 gap-x-10 gap-y-3 text-[15px] lg:col-span-4 lg:col-start-7" aria-label="{{ __('Footer') }}">
                 <a href="{{ route('home') }}" class="hover:text-muted">{{ __('Home') }}</a>
                 <a href="{{ route('competitions.index') }}" class="hover:text-muted">{{ __('Competitions') }}</a>
-                <a href="{{ route('projects.index') }}" class="hover:text-muted">{{ __('Projects') }}</a>
+                @if (App\Support\Site::showsProjects())
+                    <a href="{{ route('projects.index') }}" class="hover:text-muted">{{ __('Projects') }}</a>
+                @endif
                 <a href="{{ route('about') }}" class="hover:text-muted">{{ __('About us') }}</a>
                 <a href="{{ route('contact') }}" class="hover:text-muted">{{ __('Contact') }}</a>
                 @auth
