@@ -3,6 +3,7 @@
  * The signed-in area keeps using app.css with Flux.
  */
 @import 'tailwindcss';
+@import './brand.css';
 
 @source '../views/site';
 @source '../views/components/site';
@@ -116,7 +117,7 @@
     }
 
     .site-header .nav-link {
-        @apply relative text-[17px] font-light transition-colors duration-300;
+        @apply relative text-[17px] font-light whitespace-nowrap transition-colors duration-300;
     }
 
     /* The underline takes the text colour: navy on white, white over a picture. */

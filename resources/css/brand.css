@@ -1,0 +1,13 @@
+/*
+ * The Chareharch mark (resources/images/chareh-mark.png, from the brush logo).
+ * It is drawn in the colour of the text around it: navy on white, white over
+ * dark pictures. Give it a height, or a size for a square box.
+ */
+.brand-mark {
+    display: inline-block;
+    flex-shrink: 0;
+    aspect-ratio: 448 / 297;
+    background-color: currentColor;
+    -webkit-mask: url('../images/chareh-mark.png') center / contain no-repeat;
+    mask: url('../images/chareh-mark.png') center / contain no-repeat;
+}

@@ -2,7 +2,7 @@
     <div class="container-site py-16 lg:py-20">
         <div class="grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-4 lg:col-start-2">
-                <x-site.logo class="items-start" />
+                <x-site.logo />
                 <p class="mt-6 max-w-sm text-[15px] leading-7 text-navy/85">
                     {{ __('Chareharch organises open architecture competitions and shares the projects that inspire them.') }}
                 </p>

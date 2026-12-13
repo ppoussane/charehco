@@ -21,7 +21,7 @@
 <header data-site-header @if ($overlay) data-overlay="{{ $overlay === 'dark' ? 'dark' : 'light' }}" @endif @class(['site-header', 'is-solid' => ! $overlay])>
     <div class="container-site grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         {{-- Left navigation --}}
-        <nav class="hidden items-center gap-9 xl:flex" aria-label="{{ __('Primary') }}">
+        <nav class="hidden items-center gap-7 xl:flex 2xl:gap-9" aria-label="{{ __('Primary') }}">
             @foreach ($left as $item)
                 <a href="{{ route($item['route']) }}" @class(['nav-link', 'is-current' => request()->routeIs($item['active'])])>{{ $item['label'] }}</a>
             @endforeach
@@ -30,12 +30,12 @@
 
         {{-- Logo --}}
         <a href="{{ route('home') }}" class="justify-self-center" aria-label="{{ config('app.name') }} — {{ __('Home') }}">
-            <x-site.logo />
+            <x-site.logo compact />
         </a>
 
         {{-- Right navigation --}}
-        <div class="flex items-center justify-end gap-8">
-            <nav class="hidden items-center gap-9 xl:flex" aria-label="{{ __('Account') }}">
+        <div class="flex items-center justify-end gap-6 2xl:gap-8">
+            <nav class="hidden items-center gap-7 xl:flex 2xl:gap-9" aria-label="{{ __('Account') }}">
                 <a href="{{ route('contact') }}" @class(['nav-link', 'is-current' => request()->routeIs('contact')])>{{ __('Contact') }}</a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="nav-link">{{ __('Dashboard') }}</a>
